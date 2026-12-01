@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.png" width="120" alt="Psychopompus logo"></p>
+
 # Danger toy
 
 Code, pre-registered design and results for the toy test in **"Danger Without a Body"** (*Peligro sin cuerpo*), by Enguelberth Jiménez Mora, November 2026: https://psychopompus.substack.com
