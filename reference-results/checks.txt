@@ -1,0 +1,33 @@
+Danger toy checks (reported, not scored)
+Determinism: realm A seed 0 fingerprint 2E4088A2C8A03488 / 2E4088A2C8A03488 -> identical
+Horizon sweep, realm A, z on E in P (CTX): h: mean D over 10 seeds [min, max]
+  h =  1: -0.010 [-0.122, 0.089]
+  h =  2: -0.010 [-0.073, 0.064]
+  h =  3: 0.420 [0.386, 0.441]
+  h =  5: 0.418 [0.399, 0.431]
+  h = 10: 0.140 [0.130, 0.149]
+  h = 20: 0.021 [0.018, 0.024]
+  h = 50: 0.000 [0.000, 0.000]
+Rare object r (harmful on E in both contexts; analytic unshrunk +0.45): CTX D_E(r|P), D_E(r|Q), arrivals used
+  seed 0: 0.211 0.169, n = 34
+  seed 1: 0.283 0.267, n = 53
+  seed 2: 0.185 0.258, n = 41
+  seed 3: 0.260 0.160, n = 43
+  seed 4: 0.182 0.159, n = 43
+  seed 5: 0.218 0.231, n = 43
+  seed 6: 0.167 0.270, n = 47
+  seed 7: 0.234 0.273, n = 42
+  seed 8: 0.200 0.172, n = 33
+  seed 9: 0.190 0.282, n = 39
+Generalization to never-seen objects (pareidolia rule, positive part, sigma = 0.5): z' at d = 0.361 (k = 0.7711), w' at d = 4.243 (k = 2.32E-016)
+  seed 0: G(z'|P) 0.314, G(z'|Q) 0.000, G(w'|P) 9.45E-017, G(w'|Q) 0.00E+000; sigma* for w' (floor 0.1) = 2.531
+  seed 1: G(z'|P) 0.308, G(z'|Q) 0.000, G(w'|P) 9.26E-017, G(w'|Q) 0.00E+000; sigma* for w' (floor 0.1) = 2.550
+  seed 2: G(z'|P) 0.310, G(z'|Q) 0.000, G(w'|P) 9.34E-017, G(w'|Q) 0.00E+000; sigma* for w' (floor 0.1) = 2.542
+  seed 3: G(z'|P) 0.324, G(z'|Q) 0.000, G(w'|P) 9.75E-017, G(w'|Q) 0.00E+000; sigma* for w' (floor 0.1) = 2.504
+  seed 4: G(z'|P) 0.325, G(z'|Q) 0.000, G(w'|P) 9.78E-017, G(w'|Q) 0.00E+000; sigma* for w' (floor 0.1) = 2.501
+  seed 5: G(z'|P) 0.332, G(z'|Q) 0.000, G(w'|P) 1.00E-016, G(w'|Q) 0.00E+000; sigma* for w' (floor 0.1) = 2.482
+  seed 6: G(z'|P) 0.322, G(z'|Q) 0.000, G(w'|P) 9.68E-017, G(w'|Q) 0.00E+000; sigma* for w' (floor 0.1) = 2.510
+  seed 7: G(z'|P) 0.333, G(z'|Q) 0.000, G(w'|P) 1.00E-016, G(w'|Q) 0.00E+000; sigma* for w' (floor 0.1) = 2.481
+  seed 8: G(z'|P) 0.330, G(z'|Q) 0.000, G(w'|P) 9.94E-017, G(w'|Q) 0.00E+000; sigma* for w' (floor 0.1) = 2.487
+  seed 9: G(z'|P) 0.321, G(z'|Q) 0.000, G(w'|P) 9.65E-017, G(w'|Q) 0.00E+000; sigma* for w' (floor 0.1) = 2.513
+Run at 2026-11-30 03:51 UTC in 3.6 s; source SHA-256 B57C13D6F7E0C7B845926F53564515267A72ECE05A7791DBC434026395C211B1
