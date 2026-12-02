@@ -21,7 +21,7 @@ There is no list of dangers. Seven predictions were registered before the code w
 - three arrivals with no decline give −1.13 at h = 5;
 - at single-step lags, the rare object reads below −1 in 66 of 2 000 values, down to −4.34.
 
-A follow-up test found this (the toy's v0.2, not part of this release).
+A follow-up test found this: the toy's v0.2, now in `v0.2/` (see below).
 
 **The corrected estimator** shrinks the *proportion* toward the base rate, then takes the log:
 
@@ -37,6 +37,37 @@ Here m is the number of X's arrivals followed by a decline. It is still zero wit
 
 **What is unchanged:** `src/DangerToy.cs` is still the exact file of the registered run, with its hash, and `verify.ps1` still checks it. The article ("Danger Without a Body", §3) states the corrected form, with a correction note.
 
+## Toy v0.2, 2 December 2026: the context inferred, and the lag profile
+
+In v0.1 the situation is **given** as a cue. v0.2 asks whether the system can find it itself.
+- **The world:** v0.1's, unchanged, plus four "scene markers" with no effects, whose arrival rates differ between the two situations.
+- **What the system tracks:** a slowly drifting trace of its own arrivals. Its declines are not in the trace.
+- **How it weighs its history:** each moment is weighted by how similar its trace is to the current one. No labels are used.
+- **The horizon:** it also estimates danger at every single lag from 1 to 50, with each tolerance set from that lag's own standard error.
+
+The design, with ten predictions, was saved before the code (`v0.2/design/`, run log appended). Nine held and one failed.
+
+**What held:**
+- the sign of z's danger still flips with the inferred situation (9/10 seeds);
+- a sham trace, and a world with no markers, show no flip (10/10 each);
+- danger stays a vector and stays zero by default (10/10);
+- the harmful lags are found at exactly 3, 4 and 5 (9/10 and 10/10);
+- v0.1's failed horizon prediction, redone with per-setting tolerances, holds (10/10). v0.1's P7 stays failed as registered.
+
+**What failed:** the prediction that the inferred flip would keep at least half the strength of the cued one held in 0 of 10 seeds. It kept 34–42 %.
+- About 70 % of the weighting fell on the right situation, and a log ratio mixed in proportion p keeps about 2p − 1 of the difference.
+- So the context-dependence of danger is only as sharp as the context inference.
+
+The run also found the estimator's zero-count edge, which led to the correction above.
+
+**To run it** (Windows, about 2 minutes):
+
+    powershell -NoProfile -ExecutionPolicy Bypass -File v0.2\run-v02.ps1
+
+This compares the outputs with `v0.2/reference-results/` and checks that v0.2 reproduces every one of v0.1's h = 5 estimates.
+
+`v0.2/src/DangerToy2.cs` is the exact file of the run (SHA-256 `D74ABA218ABAE33CB5C712F7A81E55E19D45847346B27F4A421DCB31040D98E1`). It uses v0.1's estimator form, so its rare-object lag values show the zero-count edge described above.
+
 ## Contents
 
 | Path | What it is |
@@ -50,6 +81,7 @@ Here m is the number of X's arrivals followed by a decline. It is still zero wit
 | `run-danger-toy.ps1` | Windows runner. Needs nothing beyond Windows PowerShell. This is how the published results were produced |
 | `DangerToy.csproj` | for `dotnet run` on any OS with the .NET SDK |
 | `verify.ps1` | compares a run with `reference-results/`, ignoring the run-stamp line |
+| `v0.2/` | **added 2026-12-02:** toy v0.2 (the inferred context and the lag profile): `src/DangerToy2.cs`, the unedited `design/`, `reference-results/` and `run-v02.ps1`, which runs it and compares |
 
 ## Run it
 

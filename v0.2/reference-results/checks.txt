@@ -1,0 +1,7 @@
+Danger toy v0.2 checks (reported, not scored)
+C1 v0.1's fingerprint, realm A seed 0 (objects 0-7 only): 2E4088A2C8A03488 (v0.1: 2E4088A2C8A03488) -> identical
+C1 v0.1's h = 5 rows: compared by the run script with results\danger-toy\estimates.csv
+C2 determinism, realm A seed 0, full fingerprint (markers included): 6E116722F76C0FF6 / 6E116722F76C0FF6 -> identical
+Inference quality: mean kernel weight on same-context steps (0.5 = no information): realm A INF 0.704, A INF-SHAM 0.502, A0 INF 0.501
+C1 v0.1's h = 5 rows: 1600 of 1600 identical (v0.2 produced 1600) -> identical
+Run at 2026-12-02 02:07:30 UTC in 117.9 s; source SHA-256 D74ABA218ABAE33CB5C712F7A81E55E19D45847346B27F4A421DCB31040D98E1
