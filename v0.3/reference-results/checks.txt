@@ -1,0 +1,9 @@
+Danger toy v0.3 checks (reported, not scored)
+Determinism: DANGEROUS seed 0 arm N fingerprint 6BAC0D3E0E9DD8E2 / 6BAC0D3E0E9DD8E2 -> identical
+Avoidance trap (DANGEROUS, TRAP: delta 0.25, no sampling): new types engaged on first arrival after warm-up, max over seeds = 0; total H 517, G 160 over 10 seeds (warm-up engagements included)
+Avoidance trap (BENIGN, TRAP: delta 0.25, no sampling): new types engaged on first arrival after warm-up, max over seeds = 0; total H 24, G 1519 over 10 seeds (warm-up engagements included)
+Base rate b, DANGEROUS (mean over seeds): N 0.595 F25 0.586 F50 0.587 TRAP 0.578
+Base rate b, BENIGN (mean over seeds): N 0.527 F25 0.563 F50 0.573 TRAP 0.578
+Means over seeds, DANGEROUS: arm H G net H5 | N 2257 688 -1569 1064 | F25 1028 266 -762 141 | F50 1031 88 -943 145 | TRAP 52 16 -36 24
+Means over seeds, BENIGN: arm H G net H5 | N 175 9394 9219 81 | F25 88 2993 2905 12 | F50 85 1139 1054 11 | TRAP 2 152 150 2
+Run at 2026-12-02 04:39:09 UTC in 4.5 s; source SHA-256 A2301E94BFB4BBFCA9B72ED4BD6E94FA49B60B9A7A931B0AA3C095BE446F12D9

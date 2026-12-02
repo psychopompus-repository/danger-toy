@@ -68,6 +68,42 @@ This compares the outputs with `v0.2/reference-results/` and checks that v0.2 re
 
 `v0.2/src/DangerToy2.cs` is the exact file of the run (SHA-256 `D74ABA218ABAE33CB5C712F7A81E55E19D45847346B27F4A421DCB31040D98E1`). It uses v0.1's estimator form, so its rare-object lag values show the zero-count edge described above.
 
+## Toy v0.3, 2 December 2026: the first encounter
+
+**The question:** how is the first encounter with an unknown danger paid for, when there is no list of dangers?
+
+**The world:**
+- Interaction types keep turning over: about 400 per run, each new one a first encounter.
+- At each arrival the system **engages or avoids**. An avoided arrival has no effect and teaches nothing.
+- It decides with the corrected estimator, plus a **novelty prior:** a never-met type starts at p₀ = b + δ(1 − b).
+  - **N:** a neutral prior, δ = 0;
+  - **F25 and F50:** neophobic priors, δ = 0.25 and 0.5, which avoid new things but sample them 10 % of the time;
+  - **TRAP:** δ = 0.25 with no sampling.
+- **Two worlds:** DANGEROUS (60 % of new types harmful, 5 % helpful) and BENIGN (the reverse).
+
+The design, with five predictions, was saved before the code (`v0.3/design/`, run log appended). **Three held, and two failed.**
+
+**What held:**
+- **Neophobia makes first encounters cheaper,** about 7 times fewer harms in a harmful type's first 5 arrivals (10/10 seeds in each world).
+- **It costs helpful engagements** (10/10).
+- **It pays in the dangerous world and costs heavily in the benign one** (10/10 each).
+
+**What failed:**
+- **Learned safety:** helpful types' engagement rose from about 0.1 to about 0.45, but one seed rose by 0.296 against the registered 0.3 (9/10).
+- **"More fear, fewer first harms"** (5/10 and 6/10). Doubling the prior changed nothing on first encounters.
+  - Under a threshold rule, both priors avoid new types and meet them only through sampling.
+  - **So the sampling rate, not the strength of the fear, sets the first-encounter cost.** Stronger fear only slows learned safety.
+
+**Checks:**
+- With no sampling, no new type is ever engaged, so nothing is ever learned to be safe (the avoidance trap).
+- In the extreme dangerous world, avoiding everything new scores best of all.
+
+**To run it** (Windows, a few seconds):
+
+    powershell -NoProfile -ExecutionPolicy Bypass -File v0.3\run-v03.ps1
+
+`v0.3/src/DangerToy3.cs` is the exact file of the run (SHA-256 `A2301E94BFB4BBFCA9B72ED4BD6E94FA49B60B9A7A931B0AA3C095BE446F12D9`).
+
 ## Contents
 
 | Path | What it is |
@@ -81,6 +117,7 @@ This compares the outputs with `v0.2/reference-results/` and checks that v0.2 re
 | `run-danger-toy.ps1` | Windows runner. Needs nothing beyond Windows PowerShell. This is how the published results were produced |
 | `DangerToy.csproj` | for `dotnet run` on any OS with the .NET SDK |
 | `verify.ps1` | compares a run with `reference-results/`, ignoring the run-stamp line |
+| `v0.3/` | **added 2026-12-02:** toy v0.3 (the first encounter: a novelty prior, engage or avoid): `src/DangerToy3.cs`, the unedited `design/`, `reference-results/` and `run-v03.ps1`, which runs it and compares |
 | `v0.2/` | **added 2026-12-02:** toy v0.2 (the inferred context and the lag profile): `src/DangerToy2.cs`, the unedited `design/`, `reference-results/` and `run-v02.ps1`, which runs it and compares |
 
 ## Run it
