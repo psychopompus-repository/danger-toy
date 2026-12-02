@@ -15,12 +15,36 @@ where:
 
 There is no list of dangers. Seven predictions were registered before the code was written. Six held; the seventh (the horizon) failed on a tolerance, and it is reported as failed.
 
+## Correction, 2 December 2026: the estimator above has a zero-count edge
+
+**The problem.** The formula above shrinks the *logarithm*. When no decline at all has followed a rarely met object (a = 0), ln(1e-4 / b) is about −7 to −9, and the factor n / (n + 20) only scales it. So "no harm seen yet" reads as "strongly protective":
+- three arrivals with no decline give −1.13 at h = 5;
+- at single-step lags, the rare object reads below −1 in 66 of 2 000 values, down to −4.34.
+
+A follow-up test found this (the toy's v0.2, not part of this release).
+
+**The corrected estimator** shrinks the *proportion* toward the base rate, then takes the log:
+
+    a' = (m + 20 · b) / (n + 20),    D̃_k(X | c) = ln( a' / b )
+
+Here m is the number of X's arrivals followed by a decline. It is still zero with no evidence and approaches the full log ratio with plenty. With a = 0 it is bounded: ln(20 / (n + 20)), so −0.14 at n = 3 and −0.69 at n = 20.
+
+**What it changes in the published results: nothing that matters.**
+- Re-analysed with the corrected estimator, every estimate except the rare object's moves by less than 0.005.
+- The rare object moves from +0.16–0.28 to +0.17–0.32.
+- Every verdict is the same.
+- See `src/DangerToyRevised.cs`, `run-revised.ps1` and `reference-results-revised/`.
+
+**What is unchanged:** `src/DangerToy.cs` is still the exact file of the registered run, with its hash, and `verify.ps1` still checks it. The article ("Danger Without a Body", §3) states the corrected form, with a correction note.
+
 ## Contents
 
 | Path | What it is |
 |---|---|
 | `src/DangerToy.cs` | the simulation, the estimator and the scoring. **This is the exact file that produced the published results** (SHA-256 `B57C13D6F7E0C7B845926F53564515267A72ECE05A7791DBC434026395C211B1`). Plain C# 5, no packages |
-| `src/Program.cs` | a command-line entry point, added for this release. It only calls `DangerToy.RunAll` and writes the three outputs |
+| `src/Program.cs` | a command-line entry point, added for this release. It only calls `DangerToy.RunAll` and writes the three outputs (with `revised`, it runs the re-analysis instead) |
+| `src/DangerToyRevised.cs` | **added 2026-12-02:** the corrected estimator, re-analysing the same simulated worlds (see the correction above) |
+| `run-revised.ps1`, `reference-results-revised/` | **added 2026-12-02:** the Windows runner for the re-analysis, and its outputs |
 | `design/DANGER-TOY_design_v0.1_2026-11-30.md` | the design and the predictions, published **unedited**. §1–§5 were written before any code; §6 (the run log) was appended after the run |
 | `reference-results/` | the published outputs: `verdicts.txt` (scored predictions), `checks.txt` (reported, not scored), `estimates.csv` (every estimate) |
 | `run-danger-toy.ps1` | Windows runner. Needs nothing beyond Windows PowerShell. This is how the published results were produced |
@@ -34,9 +58,14 @@ There is no list of dangers. Seven predictions were registered before the code w
     powershell -NoProfile -ExecutionPolicy Bypass -File run-danger-toy.ps1
     powershell -NoProfile -ExecutionPolicy Bypass -File verify.ps1
 
+**The re-analysis with the corrected estimator** (Windows):
+
+    powershell -NoProfile -ExecutionPolicy Bypass -File run-revised.ps1
+
 **Any OS, with the .NET SDK (8 or later):**
 
     dotnet run -c Release -- results
+    dotnet run -c Release -- revised results-revised
 
 To compare, use `verify.ps1` under PowerShell 7 (`pwsh`). On another OS, compare `results/` with `reference-results/` by hand, ignoring each file's last "Run at" line.
 

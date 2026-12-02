@@ -10,6 +10,19 @@ public static class Program
 {
     public static int Main(string[] args)
     {
+        // added 2026-12-02: "revised [outDir]" runs the re-analysis with the corrected estimator (src/DangerToyRevised.cs)
+        if (args.Length > 0 && args[0] == "revised")
+        {
+            string rDir = args.Length > 1 ? args[1] : "results-revised";
+            Directory.CreateDirectory(rDir);
+            string rEst, rChk; string rv = DangerToyRevised.RunAll(out rEst, out rChk);
+            var u = new UTF8Encoding(false);
+            File.WriteAllText(Path.Combine(rDir, "revised-verdicts.txt"), rv, u);
+            File.WriteAllText(Path.Combine(rDir, "revised-checks.txt"), rChk, u);
+            File.WriteAllText(Path.Combine(rDir, "revised-estimates.csv"), rEst, u);
+            Console.Write(rv); Console.Write(rChk);
+            return 0;
+        }
         string outDir = args.Length > 0 ? args[0] : "results";
         Directory.CreateDirectory(outDir);
         var t0 = DateTime.UtcNow;

@@ -1,0 +1,19 @@
+Danger toy, RE-ANALYSIS with the revised estimator (proportion shrunk toward the base rate, kappa = 20), same worlds and thresholds as the registered run.
+This is not a registered test: the registered verdicts are DangerToy.cs's (6 pass, 1 fail). It shows the fix changes no conclusion.
+  P1 the sign flips with context: 10/10 (threshold 10/10) -> holds
+  P2 a sham context loses the flip: 10/10 (threshold 9/10) -> holds
+  P3 one number forgets: 10/10 (threshold 10/10) -> holds
+  P4 danger is a vector: 10/10 (threshold 10/10) -> holds
+  P5 zero by default: 10/10 (threshold 9/10) -> holds
+  P6 learned per realm: 10/10 (threshold 10/10) -> holds
+  P7 the horizon matters: 9/10 (threshold 10/10) -> does not hold
+
+Headline values, published -> revised (min to max over 10 seeds):
+  realm A, z on E, P: 0.40 to 0.43 -> 0.40 to 0.43; Q: -0.61 to -0.50 -> -0.61 to -0.49
+  realm A, FLAT z on E: 0.04 to 0.14 -> 0.04 to 0.14; SHAM z on E, P: 0.02 to 0.14 -> 0.02 to 0.14
+  realm A, y on S, P: 0.41 to 0.43 -> 0.41 to 0.44; Q: 0.40 to 0.43 -> 0.41 to 0.43
+  realm A, rare r on E, P: 0.17 to 0.28 -> 0.18 to 0.32; Q: 0.16 to 0.28 -> 0.17 to 0.31
+  realm B, n1 on S, Q: 0.41 to 0.44 -> 0.41 to 0.44; y on E, P: 0.40 to 0.43 -> 0.40 to 0.43
+  realm A, largest |neutral| over all seeds: 0.098 -> 0.098
+  horizon sweep (revised), realm A, z on E in P, mean over seeds: h=1: -0.010; h=2: -0.010; h=3: 0.421; h=5: 0.419; h=10: 0.140; h=20: 0.021; h=50: 0.000;
+Run at 2026-12-02 02:13 UTC in 5.7 s; DangerToy.cs SHA-256 B57C13D6F7E0C7B845926F53564515267A72ECE05A7791DBC434026395C211B1, DangerToyRevised.cs SHA-256 886CA88995FB038537A592196C6DB7A87A0BCBCF528266EDF1DD37BF9D7C56E0

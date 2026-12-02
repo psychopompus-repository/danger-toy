@@ -1,0 +1,15 @@
+The zero-count edge, published estimator against revised (kappa = 20)
+1. Closed form, when NO decline followed X in its n arrivals (a = 0):
+   n    | published, b = 0.58 (h = 5) | published, b = 0.17 (one step) | revised, any b
+   1    |                       -0.41 |                          -0.35 |          -0.05
+   2    |                       -0.79 |                          -0.68 |          -0.10
+   3    |                       -1.13 |                          -0.97 |          -0.14
+   5    |                       -1.73 |                          -1.49 |          -0.22
+   10   |                       -2.89 |                          -2.48 |          -0.41
+   20   |                       -4.33 |                          -3.72 |          -0.69
+   50   |                       -6.19 |                          -5.31 |          -1.25
+2. The rare object r with only its first 3 arrivals per context, h = 5 (2 realms x 10 seeds x 2 channels x 2 contexts = 80 cases):
+   published D < -1 (reads as strongly helpful) in 1 cases; revised in 0. Cases with no decline at all:
+    realm B seed 6 E|P: 0 of 3 followed by a decline (b = 0.605): published -1.14, revised -0.14
+3. r at exact lags 1-50 on E (all its arrivals, about 14-24 per context; 2000 values): published D < -1 in 66 (minimum -4.34); revised in 0 (minimum -0.88)
+Run at 2026-12-02 02:13 UTC in 5.7 s; DangerToy.cs SHA-256 B57C13D6F7E0C7B845926F53564515267A72ECE05A7791DBC434026395C211B1, DangerToyRevised.cs SHA-256 886CA88995FB038537A592196C6DB7A87A0BCBCF528266EDF1DD37BF9D7C56E0
