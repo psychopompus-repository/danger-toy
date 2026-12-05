@@ -186,3 +186,5 @@ Ten seeds per world. Comparisons are within a seed (the same arrivals and noise)
 - graded approach (smaller first exposures instead of all-or-none sampling);
 - social learning;
 - a world between the two extremes, to find where neophobia stops paying.
+
+**Erratum, 2026-12-04 (appended; nothing above changed).** The F4 row and the README said helpful engagement "rose from about 0.1 to about 0.45". The pooled rates over the 10 seeds of BENIGN, F25, are **0.144** (arrivals 1–10) and **0.492** (arrivals 31–40), from `per-type.csv`. Per seed, they are 0.136–0.154 and 0.441–0.548. The verdict is unchanged: F4 failed 9/10, with seed 8's rise at 0.2963.

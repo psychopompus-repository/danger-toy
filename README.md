@@ -89,7 +89,7 @@ The design, with five predictions, was saved before the code (`v0.3/design/`, ru
 - **It pays in the dangerous world and costs heavily in the benign one** (10/10 each).
 
 **What failed:**
-- **Learned safety:** helpful types' engagement rose from about 0.1 to about 0.45, but one seed rose by 0.296 against the registered 0.3 (9/10).
+- **Learned safety:** helpful types' engagement rose from about 0.14 to about 0.49, but one seed rose by 0.296 against the registered 0.3 (9/10).
 - **"More fear, fewer first harms"** (5/10 and 6/10). Doubling the prior changed nothing on first encounters.
   - Under a threshold rule, both priors avoid new types and meet them only through sampling.
   - **So the sampling rate, not the strength of the fear, sets the first-encounter cost.** Stronger fear only slows learned safety.
