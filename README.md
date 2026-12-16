@@ -116,6 +116,7 @@ The design, with five predictions, was saved before the code (`v0.3/design/`, ru
 | `reference-results/` | the published outputs: `verdicts.txt` (scored predictions), `checks.txt` (reported, not scored), `estimates.csv` (every estimate) |
 | `run-danger-toy.ps1` | Windows runner. Needs nothing beyond Windows PowerShell. This is how the published results were produced |
 | `DangerToy.csproj` | for `dotnet run` on any OS with the .NET SDK |
+| `article-images/` | the article's cover and its four table images, in English and Spanish (PNG) |
 | `verify.ps1` | compares a run with `reference-results/`, ignoring the run-stamp line |
 | `v0.3/` | **added 2026-12-02:** toy v0.3 (the first encounter: a novelty prior, engage or avoid): `src/DangerToy3.cs`, the unedited `design/`, `reference-results/` and `run-v03.ps1`, which runs it and compares |
 | `v0.2/` | **added 2026-12-02:** toy v0.2 (the inferred context and the lag profile): `src/DangerToy2.cs`, the unedited `design/`, `reference-results/` and `run-v02.ps1`, which runs it and compares |
